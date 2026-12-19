@@ -1,30 +1,100 @@
-<svg width="800" height="12" viewBox="0 0 800 12" xmlns="http://www.w3.org/2000/svg">
+<svg xmlns="http://www.w3.org/2000/svg" width="800" height="220" viewBox="0 0 800 220" fill="none" role="img" aria-labelledby="entrance-title entrance-description">
+  <title id="entrance-title">Trace Zephyr's Joy — Explore my world ↗</title>
+  <desc id="entrance-description">A personal website entrance framed by soft blue and lavender light, with a few slowly twinkling stars.</desc>
   <style>
-    /* 利用媒体查询自动适配 GitHub 的白天/黑夜模式 */
-    @media (prefers-color-scheme: dark) {
-      .line { fill: url(#lineGlowDark); }
-      .dot { fill: #a2d2ff; }
+    :root {
+      --title-blue: #315d86;
+      --title-violet: #66558c;
+      --subtitle: #526580;
+      --ice: #609dc8;
+      --lavender: #9681cb;
+      --star: #658db8;
     }
-    @media (prefers-color-scheme: light) {
-      .line { fill: url(#lineGlowLight); }
-      .dot { fill: #54a0ff; }
+
+    .heading {
+      font-family: "Avenir Next", "Trebuchet MS", sans-serif;
+      font-size: 44px;
+      font-weight: 600;
+      fill: url(#title-gradient);
+    }
+
+    .subtitle {
+      font-family: "Segoe UI", "Helvetica Neue", sans-serif;
+      font-size: 22px;
+      font-weight: 400;
+      letter-spacing: 1px;
+      fill: var(--subtitle);
+    }
+
+    .ice { stop-color: var(--ice); }
+    .lavender { stop-color: var(--lavender); }
+    .title-blue { stop-color: var(--title-blue); }
+    .title-violet { stop-color: var(--title-violet); }
+    .spark { fill: var(--ice); }
+    .dust { fill: var(--star); opacity: 0.45; }
+    .twinkle { animation: twinkle 9s ease-in-out infinite; }
+    .late { animation-duration: 12s; animation-delay: -5s; }
+    .early { animation-duration: 11s; animation-delay: -8s; }
+
+    @keyframes twinkle {
+      0%, 100% { opacity: 0.22; }
+      50% { opacity: 0.7; }
+    }
+
+    @media (prefers-color-scheme: dark) {
+      :root {
+        --title-blue: #c3e5ff;
+        --title-violet: #dfd1ff;
+        --subtitle: #b3c4df;
+        --ice: #a2d2ff;
+        --lavender: #c7b5ff;
+        --star: #abc9ef;
+      }
+    }
+
+    /* The image viewport follows its README width; keep small text readable. */
+    @media (max-width: 480px) {
+      .heading { font-size: 48px; }
+      .subtitle { font-size: 34px; letter-spacing: 0.4px; }
+    }
+
+    @media (prefers-reduced-motion: reduce) {
+      .twinkle { animation: none; opacity: 0.45; }
     }
   </style>
   <defs>
-    <linearGradient id="lineGlowDark" x1="0%" y1="0%" x2="100%" y2="0%">
-      <stop offset="0%" stop-color="#0d1117" stop-opacity="0"/>
-      <stop offset="50%" stop-color="#a2d2ff" stop-opacity="1"/>
-      <stop offset="100%" stop-color="#0d1117" stop-opacity="0"/>
+    <linearGradient id="title-gradient" x1="70" y1="80" x2="730" y2="115" gradientUnits="userSpaceOnUse">
+      <stop class="title-blue" stop-color="#315d86"/>
+      <stop class="title-violet" offset="1" stop-color="#66558c"/>
     </linearGradient>
-    <linearGradient id="lineGlowLight" x1="0%" y1="0%" x2="100%" y2="0%">
-      <stop offset="0%" stop-color="#ffffff" stop-opacity="0"/>
-      <stop offset="50%" stop-color="#54a0ff" stop-opacity="1"/>
-      <stop offset="100%" stop-color="#ffffff" stop-opacity="0"/>
+    <linearGradient id="line-gradient" x1="50" y1="0" x2="750" y2="0" gradientUnits="userSpaceOnUse">
+      <stop class="ice" stop-color="#609dc8" stop-opacity="0"/>
+      <stop class="ice" offset="0.3" stop-color="#609dc8" stop-opacity="0.5"/>
+      <stop class="ice" offset="0.5" stop-color="#609dc8" stop-opacity="0.85"/>
+      <stop class="lavender" offset="0.7" stop-color="#9681cb" stop-opacity="0.5"/>
+      <stop class="lavender" offset="1" stop-color="#9681cb" stop-opacity="0"/>
     </linearGradient>
+    <filter id="soft-glow" x="0" y="0" width="800" height="220" filterUnits="userSpaceOnUse" color-interpolation-filters="sRGB">
+      <feGaussianBlur stdDeviation="2.5"/>
+    </filter>
+    <g id="frame">
+      <path d="M50 38H750M50 182H750" stroke="url(#line-gradient)" stroke-width="1"/>
+      <path class="spark" d="M400 29L402 36L409 38L402 40L400 47L398 40L391 38L398 36Z"/>
+      <path class="spark" d="M400 176L401.4 180.6L406 182L401.4 183.4L400 188L398.6 183.4L394 182L398.6 180.6Z" opacity="0.8"/>
+    </g>
   </defs>
-  <rect class="line" x="0" y="5" width="100%" height="2"/>
-  <circle class="dot" cx="400" cy="6" r="3" opacity="0.9">
-    <animate attributeName="r" values="3;5;3" dur="2s" repeatCount="indefinite"/>
-    <animate attributeName="opacity" values="0.9;0.4;0.9" dur="2s" repeatCount="indefinite"/>
-  </circle>
+  <g aria-hidden="true">
+    <use href="#frame" filter="url(#soft-glow)" opacity="0.5"/>
+    <use href="#frame"/>
+    <circle class="dust twinkle" cx="112" cy="65" r="1.2"/>
+    <circle class="dust" cx="206" cy="23" r="0.8"/>
+    <circle class="dust twinkle late" cx="679" cy="66" r="1"/>
+    <circle class="dust" cx="602" cy="25" r="0.7"/>
+    <circle class="dust twinkle early" cx="147" cy="157" r="1"/>
+    <circle class="dust" cx="254" cy="198" r="0.7"/>
+    <circle class="dust twinkle late" cx="653" cy="159" r="1.2"/>
+    <circle class="dust" cx="557" cy="199" r="0.8"/>
+  </g>
+  <text class="heading" x="400" y="104" text-anchor="middle" letter-spacing="2">Trace Zephyr's Joy</text>
+  <text class="subtitle" x="400" y="145" text-anchor="middle">Explore my world ↗</text>
 </svg>
