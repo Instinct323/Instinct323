@@ -1,0 +1,40 @@
+mobileclip*.ts
+
+# Agents
+.codegraph
+.debug-journal.md
+.omo
+.sisyphus
+.slim
+.workbuddy
+
+# Byte-compiled
+__*cache__
+.ipynb_checkpoints
+.pytest_cache
+~$*.*
+.~*.*
+*.egg-info
+
+# Environments
+desktop.ini
+.idea
+.vscode
+.clion.source.upload.marker
+
+# datasets and projects
+.DS_Store
+cmake-build*
+build
+install
+lightning_logs
+log
+runs
+
+# Neural Network weights
+*.ckpt
+*.engine
+*.onnx
+*.pt
+*.pth
+*.torchscript
